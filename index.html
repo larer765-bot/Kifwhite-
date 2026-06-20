@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SuperDash - Votre Hub Productivité</title>
+    <style>
+        :root { --bg: #f4f7f6; --text: #333; --card: #ffffff; --primary: #4f46e5; }
+        .dark-mode { --bg: #1e1e24; --text: #f4f7f6; --card: #2a2a35; --primary: #818cf8; }
+        
+        body { background-color: var(--bg); color: var(--text); font-family: sans-serif; transition: 0.3s; margin: 0; padding: 20px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+        .card { background: var(--card); padding: 20px; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        button { background: var(--primary); color: white; border: none; padding: 10px 15px; border-radius: 6px; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+    <header style="display: flex; justify-content: space-between; margin-bottom: 20px;">
+        <h1>🚀 SuperDash</h1>
+        <button onclick="toggleTheme()">🌓 Mode</button>
+    </header>
+
+    <div class="grid">
+        <!-- Section Pomodoro -->
+        <div class="card">
+            <h3>⏱️ Minuteur Pomodoro</h3>
+            <div id="timer" style="font-size: 2rem; font-weight: bold; margin: 10px 0;">25:00</div>
+            <button onclick="startTimer()">Démarrer</button>
+        </div>
+
+        <!-- Section Liste des tâches -->
+        <div class="card">
+            <h3>📋 Tâches Prioritaires</h3>
+            <input type="text" id="taskInput" placeholder="Nouvelle tâche...">
+            <button onclick="addTask()">Ajouter</button>
+            <ul id="taskList"></ul>
+        </div>
+    </div>
+
+    <script>
+        // Logique du Mode Sombre
+        function toggleTheme() { document.body.classList.toggle('dark-mode'); }
+
+        // Logique de la liste de tâches
+        function addTask() {
+            let input = document.getElementById('taskInput');
+            if(input.value.trim() === '') return;
+            let li = document.createElement('li');
+            li.textContent = input.value;
+            li.onclick = function() { this.style.textDecoration = 'line-through'; };
+            document.getElementById('taskList').appendChild(li);
+            input.value = '';
+        }
+
+        // Logique du Chronomètre (simplifiée pour l'exemple)
+        let seconds = 1500;
+        function startTimer() {
+            setInterval(() => {
+                if(seconds > 0) {
+                    seconds--;
+                    let min = Math.floor(seconds / 60);
+                    let sec = seconds % 60;
+                    document.getElementById('timer').textContent = `${min}:${sec < 10 ? '0' : ''}${sec}`;
+                }
+            }, 1000);
+        }
+    </script>
+</body>
+</html>
